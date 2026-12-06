@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    
+ 
 <section id="pantallaAcceso" class="pantalla-acceso">
     <div class="caja-acceso">
         <h1>MASSAGE PAYINS</h1>
@@ -18,6 +18,24 @@
         <button class="boton-acceso" id="accesoPapi" type="button">
             PAPI
         </button>
+
+        <form id="formularioAccesoPapi" class="oculto">
+            <h3>Acceso de usuario</h3>
+
+            <div class="campo">
+                <label for="contrasenaPapi">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasenaPapi"
+                    placeholder="Ingresa tu contraseña"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="boton-principal">
+                Entrar
+            </button>
+        </form>
 
         <button class="boton-acceso" id="accesoYanelly" type="button">
             YANELLY
@@ -41,11 +59,10 @@
             </button>
         </form>
 
-        <p id="estadoAcceso">Conectando con el sistema...</p>
+        <p id="estadoAcceso">Selecciona tu usuario para ingresar.</p>
         <small id="identificadorDispositivo"></small>
     </div>
 </section>
-
 
     <header class="encabezado">
         <div>
@@ -103,6 +120,7 @@
                 <button class="boton-servicio" data-servicio="Drenaje linfático" data-precio="15">DRENAJE LINFÁTICO <b>$15</b></button>
                 <button class="boton-servicio" data-servicio="Maderoterapia" data-precio="15">MADEROTERAPIA <b>$15</b></button>
                 <button class="boton-servicio" data-servicio="Ventosas" data-precio="5">VENTOSAS <b>$5</b></button>
+                <button class="boton-servicio" data-servicio="Masaje facial" data-precio="10">MASAJE FACIAL <b>$10</b></button>
             </div>
 
             <div class="servicio-personalizado">

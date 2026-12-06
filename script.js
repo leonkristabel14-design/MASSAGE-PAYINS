@@ -41,6 +41,7 @@ const firebaseConfig = {
 const UID_ADMINISTRADORA = "9lCNaLklqQNT1IPzdJYn5m7Jcnr1";
 
 const CORREO_ADMINISTRADORA = "yaneleon17@gmail.com";
+const CORREO_PAPI = "papi@massagepayins.com";
 
 const aplicacion = initializeApp(firebaseConfig);
 const autenticacion = getAuth(aplicacion);
@@ -109,24 +110,52 @@ onAuthStateChanged(autenticacion, usuario => {
     }
 });
 
-// ACCESO DE PAPI SIN CONTRASEÑA
-document.getElementById("accesoPapi").addEventListener("click", async () => {
-    try {
-        mostrarEstado("Ingresando como PAPI...");
 
-        await signOut(autenticacion);
+// MOSTRAR EL CAMPO DE CONTRASEÑA DE PAPI
+document.getElementById("accesoPapi").addEventListener("click", () => {
+    document.getElementById("formularioAccesoPapi")
+        .classList.remove("oculto");
 
-        const resultado = await signInAnonymously(autenticacion);
-
-        usuarioActual = resultado.user;
-
-        entrarAlSistema("PAPI");
-
-    } catch (error) {
-        console.error(error);
-        mostrarEstado("No se pudo ingresar. Revisa Firebase.");
-    }
+    mostrarEstado("Ingresa la contraseña de PAPI para continuar.");
 });
+
+// ACCESO DE PAPI CON CONTRASEÑA
+document.getElementById("formularioAccesoPapi")
+    .addEventListener("submit", async evento => {
+
+        evento.preventDefault();
+
+        const contrasena =
+            document.getElementById("contrasenaPapi").value;
+
+        if (!contrasena) {
+            mostrarEstado("Escribe la contraseña de PAPI.");
+            return;
+        }
+
+        try {
+            mostrarEstado("Verificando contraseña...");
+
+            await signOut(autenticacion);
+
+            const resultado = await signInWithEmailAndPassword(
+                autenticacion,
+                CORREO_PAPI,
+                contrasena
+            );
+
+            usuarioActual = resultado.user;
+
+            document.getElementById("contrasenaPapi").value = "";
+
+            entrarAlSistema("PAPI");
+
+        } catch (error) {
+            console.error(error);
+            mostrarEstado("Contraseña incorrecta o error de conexión.");
+        }
+    });
+
 
 // MOSTRAR EL CAMPO DE CONTRASEÑA DE YANELLY
 document.getElementById("accesoYanelly").addEventListener("click", () => {
@@ -201,6 +230,8 @@ function entrarAlSistema(nombre) {
 
     document.getElementById("formularioAccesoYanelly")
         .classList.add("oculto");
+        document.getElementById("formularioAccesoPapi")
+    .classList.add("oculto");
 
     document.getElementById("nombreUsuario").textContent =
         nombreActual +
@@ -285,6 +316,11 @@ document.getElementById("cerrarSesion")
             document.getElementById("formularioAccesoYanelly")
                 .classList.add("oculto");
 
+               document.getElementById("formularioAccesoPapi")
+    .classList.add("oculto");
+
+document.getElementById("contrasenaPapi").value = "";
+ 
             document.getElementById("cambiarContrasena")
                 .classList.add("oculto");
 
